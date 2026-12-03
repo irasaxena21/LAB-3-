@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alex.dev | My Portfolio</title>
+    <style> 
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #172033;
+    background: #f7f8fc;
+    font-size: 14px;
+}
+
+/* Navigation Bar */
+.navbar {
+    height: 58px;
+    padding: 0 7%;
+    background: #101a29;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    color: #b9ffdf;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    gap: 18px;
+}
+
+nav a {
+    color: #e5eaf2;
+    text-decoration: none;
+    font-size: 11px;
+}
+
+nav a:hover,
+.footer a:hover {
+    color: #24d99a;
+}
+
+/* Home Section */
+.hero {
+    background: #101a29;
+    color: white;
+    min-height: 300px;
+    padding: 65px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.hello {
+    color: #48e5ad;
+    font-size: 11px;
+    font-weight: bold;
+    margin-bottom: 14px;
+}
+
+.hero h1 {
+    font-size: 36px;
+    line-height: 1.15;
+    margin-bottom: 14px;
+}
+
+.hero h1 span {
+    color: #46e4ac;
+}
+
+.intro {
+    max-width: 440px;
+    color: #c4ccda;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+/* Buttons */
+.button {
+    display: inline-block;
+    background: #19c98b;
+    color: #071b19;
+    border: 0;
+    padding: 10px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-right: 7px;
+}
+
+.button:hover {
+    background: #63edbd;
+}
+
+.button-dark {
+    color: white;
+    background: transparent;
+    border: 1px solid #637084;
+}
+
+/* Profile Illustration */
+.hero-picture {
+    position: relative;
+    margin-right: 8%;
+}
+
+.circle {
+    width: 145px;
+    height: 145px;
+    border-radius: 50%;
+    background: #c6ffe2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.person {
+    font-size: 55px;
+}
+
+.badge {
+    position: absolute;
+    right: -18px;
+    bottom: 5px;
+    background: #ffcf45;
+    color: #172033;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+/* Welcome Section */
+.welcome {
+    padding: 35px 8%;
+    background: white;
+}
+
+h2 {
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.welcome > p,
+.section-heading > p {
+    color: #778092;
+    font-size: 12px;
+    margin-bottom: 22px;
+}
+
+/* Cards Layout */
+.card-row,
+.skills-row,
+.projects-row {
+    display: flex;
+    gap: 16px;
+}
+
+.small-card,
+.skill-card,
+.project-card,
+.facts,
+.timeline-card,
+form {
+    background: white;
+    border: 1px solid #edf0f5;
+    border-radius: 7px;
+    box-shadow: 0 4px 12px rgba(20, 30, 50, 0.04);
+}
+
+.small-card {
+    flex: 1;
+    padding: 18px;
+}
+
+.small-card h3 {
+    margin-bottom: 10px;
+    font-size: 19px;
+}
+
+.small-card h4 {
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.small-card p {
+    color: #778092;
+    line-height: 1.5;
+    margin-bottom: 15px;
+    font-size: 12px;
+}
+
+.small-card .button {
+    padding: 8px 12px;
+}
+
+/* Common Sections */
+.content-section {
+    padding: 45px 8%;
+    background: #f7f8fc;
+    scroll-margin-top: 58px;
+}
+
+.section-heading {
+    margin-bottom: 25px;
+}
+
+/* About Section */
+.about-layout {
+    display: flex;
+    align-items: flex-start;
+    gap: 35px;
+}
+
+.about-copy {
+    flex: 2;
+    line-height: 1.7;
+}
+
+.about-copy h3,
+.facts h3,
+.contact-layout h3 {
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.about-copy p {
+    color: #596477;
+    margin-bottom: 13px;
+}
+
+.hobby-list,
+.facts ul {
+    list-style: none;
+    margin: 10px 0 20px;
+    line-height: 2;
+    font-size: 12px;
+}
+
+.facts {
+    flex: 1;
+    padding: 20px;
+}
+
+.facts ul {
+    margin-bottom: 0;
+}
+
+/* Skills Section */
+.skills-row {
+    align-items: stretch;
+}
+
+.skill-card {
+    flex: 1;
+    padding: 17px;
+}
+
+.skill-icon {
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.skill-card h3 {
+    font-size: 14px;
+    margin-bottom: 9px;
+}
+
+.skill-card p {
+    color: #778092;
+    font-size: 11px;
+    line-height: 1.6;
+    min-height: 38px;
+    margin-bottom: 18px;
+}
+
+.skill-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    margin-bottom: 7px;
+}
+
+/* Skill Progress Bars */
+.progress {
+    height: 5px;
+    background: #e6eaf0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress span {
+    display: block;
+    height: 100%;
+    background: #18c98b;
+}
+
+.note {
+    color: #778092;
+    font-size: 11px;
+    margin-top: 18px;
+}
+
+/* Projects Section */
+.project-card {
+    flex: 1;
+    padding: 18px;
+}
+
+.project-type {
+    display: inline-block;
+    color: #139e72;
+    background: #e7fbf3;
+    font-size: 9px;
+    font-weight: bold;
+    padding: 5px 7px;
+    margin-bottom: 14px;
+}
+
+.project-card h3 {
+    font-size: 14px;
+    margin-bottom: 9px;
+}
+
+.project-card p {
+    color: #778092;
+    font-size: 11px;
+    line-height: 1.6;
+    min-height: 54px;
+    margin-bottom: 15px;
+}
+
+.tags span {
+    display: inline-block;
+    color: #517086;
+    background: #edf7fb;
+    padding: 5px 8px;
+    border-radius: 12px;
+    font-size: 9px;
+    margin-right: 4px;
+}
+
+/* Achievements Timeline */
+.timeline {
+    border-left: 2px solid #24d99a;
+    padding-left: 24px;
+    margin-left: 10px;
+}
+
+.timeline-card {
+    position: relative;
+    padding: 18px;
+    margin-bottom: 15px;
+}
+
+.timeline-card:before {
+    content: "";
+    position: absolute;
+    left: -32px;
+    top: 22px;
+    width: 12px;
+    height: 12px;
+    background: #20d69a;
+    border: 3px solid #f7f8fc;
+    border-radius: 50%;
+}
+
+.timeline-card h3 {
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.timeline-card p {
+    color: #778092;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* Contact Section */
+.contact-layout {
+    display: flex;
+    gap: 35px;
+    align-items: flex-start;
+}
+
+.contact-copy {
+    flex: 1;
+    line-height: 2;
+}
+
+.contact-copy p {
+    color: #657084;
+    font-size: 12px;
+    margin-bottom: 7px;
+}
+
+/* Contact Form */
+form {
+    flex: 1.3;
+    padding: 22px;
+}
+
+form label {
+    display: block;
+    font-size: 11px;
+    margin: 12px 0 6px;
+}
+
+input,
+textarea {
+    display: block;
+    width: 100%;
+    border: 1px solid #dfe4ec;
+    border-radius: 5px;
+    padding: 10px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    margin-bottom: 10px;
+    background: #fff;
+}
+
+textarea {
+    resize: vertical;
+}
+
+/* Footer */
+.footer {
+    background: #101a29;
+    color: #d4dbe5;
+    min-height: 65px;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+}
+
+.footer a {
+    text-decoration: none;
+    color: #b9ffdf;
+}
+
+/* Mobile Screen */
+@media (max-width: 750px) {
+
+    .navbar {
+        height: auto;
+        padding: 18px 5%;
+        align-items: flex-start;
+        gap: 15px;
+        flex-direction: column;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .hero {
+        padding: 45px 6%;
+    }
+
+    .hero h1 {
+        font-size: 29px;
+    }
+
+    .hero-picture {
+        display: none;
+    }
+
+    .welcome,
+    .content-section {
+        padding: 30px 6%;
+    }
+
+    .card-row,
+    .skills-row,
+    .projects-row,
+    .about-layout,
+    .contact-layout {
+        flex-direction: column;
+    }
+
+    .small-card,
+    .skill-card,
+    .project-card,
+    .facts,
+    form {
+        width: 100%;
+    }
+
+    .footer {
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+}
+    
+
+    /* Tablet Screen */
+    @media (min-width: 751px) and (max-width: 1024px) {
+        .navbar {
+            padding: 0 4%;
+        }
+
+        .hero {
+            padding: 55px 6%;
+        }
+
+        .hero-picture {
+            margin-right: 3%;
+        }
+
+        .card-row,
+        .skills-row,
+        .projects-row {
+            flex-wrap: wrap;
+        }
+
+        .small-card,
+        .skill-card,
+        .project-card {
+            flex: 1 1 45%;
+        }
+
+        .content-section,
+        .welcome {
+            padding-left: 6%;
+            padding-right: 6%;
+        }
+    }
+
+    /* Small Mobile Screen */
+    @media (max-width: 480px) {
+        .navbar {
+            padding: 15px 5%;
+        }
+
+        .logo {
+            font-size: 17px;
+        }
+
+        nav {
+            gap: 10px;
+        }
+
+        nav a {
+            font-size: 10px;
+        }
+
+        .hero {
+            min-height: auto;
+            padding: 38px 6%;
+        }
+
+        .hero h1 {
+            font-size: 26px;
+        }
+
+        .intro {
+            font-size: 12px;
+        }
+
+        h2 {
+            font-size: 21px;
+        }
+
+        .small-card,
+        .skill-card,
+        .project-card,
+        .facts,
+        form {
+            padding: 16px;
+        }
+
+        .footer {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+    }
+
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <a class="logo" href="#home">Ira.html</a>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#achievements">Achievements</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Home Section -->
+    <section class="hero" id="home">
+        <div class="hero-text">
+            <p class="hello">HELLO, WORLD! 👋</p>
+
+            <h1>I'm Ira,<br>
+                <span>a Student Developer.</span>
+            </h1>
+
+            <p class="intro">
+                I love coding, designing websites, building technology,
+                and learning new things every day.
+            </p>
+
+            <a class="button" href="#projects">View My Projects</a>
+            <a class="button button-dark" href="#about">About Me</a>
+        </div>
+
+        <div class="hero-picture">
+            <div class="circle">
+                <div class="person">👨‍💻</div>
+            </div>
+
+            <span class="badge">Future Dev</span>
+        </div>
+    </section>
+
+    <!-- Welcome Section -->
+    <section class="welcome">
+        <h2>Welcome to My Portfolio</h2>
+
+        <p>Here's a little about what I learn and create.</p>
+
+        <div class="card-row">
+
+            <div class="small-card">
+                <h3>📖</h3>
+                <h4>My Story</h4>
+
+                <p>My journey, interests, education, and goals.</p>
+
+                <a class="button" href="#about">Know Me</a>
+            </div>
+
+            <div class="small-card">
+                <h3>💻</h3>
+                <h4>My Work</h4>
+
+                <p>Some projects, ideas, and creations.</p>
+
+                <a class="button" href="#projects">Explore</a>
+            </div>
+
+            <div class="small-card">
+                <h3>🏆</h3>
+                <h4>My Achievements</h4>
+
+                <p>Things I've learned and milestones I've reached.</p>
+
+                <a class="button" href="#achievements">View More</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="content-section about-section" id="about">
+
+        <div class="section-heading">
+            <h2>About Me 👋</h2>
+            <p>Get to know the person behind the pixels.</p>
+        </div>
+
+        <div class="about-layout">
+
+            <div class="about-copy">
+                <h3>My Story</h3>
+
+                <p>
+                    Hi! I'm Ira, a student who loves discovering how
+                    technology works. I started learning coding because
+                    I enjoy making things and solving problems.
+                </p>
+
+                <p>
+                    I'm learning web development and gradually improving
+                    my skills by building small projects.
+                </p>
+
+                <h3>My Hobbies</h3>
+
+                <ul class="hobby-list">
+                    <li>📚 Reading books and learning new things</li>
+                    <li>💻 Coding and designing</li>
+                    <li>🎮 Playing games and exploring technology</li>
+                    <li>🚀 Growing my skills</li>
+                </ul>
+
+                <a class="button" href="#contact">Explore My Skills →</a>
+            </div>
+
+            <aside class="facts">
+                <h3>Quick Facts</h3>
+
+                <ul>
+                    <li><b>Class:</b> Student</li>
+                    <li><b>City:</b> My Hometown</li>
+                    <li><b>Interest:</b> Technology</li>
+                    <li><b>Dream:</b> Build Amazing Apps</li>
+                    <li><b>Currently Learning:</b> CSS</li>
+                </ul>
+            </aside>
+
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="content-section" id="skills">
+
+        <div class="section-heading">
+            <h2>My Skills 🪄</h2>
+            <p>Skills I'm learning and improving every day.</p>
+        </div>
+
+        <div class="skills-row">
+
+            <div class="skill-card">
+                <div class="skill-icon">🌐</div>
+
+                <h3>HTML</h3>
+
+                <p>Building the structure of websites with HTML.</p>
+
+                <div class="skill-label">
+                    <span>Learning</span>
+                    <span>85%</span>
+                </div>
+
+                <div class="progress">
+                    <span style="width:85%"></span>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon">🎨</div>
+
+                <h3>CSS</h3>
+
+                <p>Styling pages, spacing, and creating nice layouts.</p>
+
+                <div class="skill-label">
+                    <span>Practicing</span>
+                    <span>60%</span>
+                </div>
+
+                <div class="progress">
+                    <span style="width:60%"></span>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon">📐</div>
+
+                <h3>Flexbox</h3>
+
+                <p>Arranging items on a page using flexible layouts.</p>
+
+                <div class="skill-label">
+                    <span>Exploring</span>
+                    <span>45%</span>
+                </div>
+
+                <div class="progress">
+                    <span style="width:45%"></span>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon">🩷</div>
+
+                <h3>Problem Solving</h3>
+
+                <p>Practicing simple problems and logical thinking.</p>
+
+                <div class="skill-label">
+                    <span>Growing</span>
+                    <span>70%</span>
+                </div>
+
+                <div class="progress">
+                    <span style="width:70%"></span>
+                </div>
+            </div>
+
+        </div>
+
+        <p class="note">Note: The percentages are just my progress.</p>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="content-section" id="projects">
+
+        <div class="section-heading">
+            <h2>My Projects 💻</h2>
+            <p>Every project is an opportunity to learn.</p>
+        </div>
+
+        <div class="projects-row">
+
+            <div class="project-card">
+                <span class="project-type">🌐 &nbsp; PROJECT</span>
+
+                <h3>Personal Website</h3>
+
+                <p>
+                    A personal website to introduce myself and show my skills.
+                </p>
+
+                <div class="tags">
+                    <span>HTML</span>
+                    <span>CSS</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <span class="project-type">🌐 &nbsp; PROJECT</span>
+
+                <h3>Fun Quiz</h3>
+
+                <p>
+                    A simple quiz project to make learning fun.
+                </p>
+
+                <div class="tags">
+                    <span>HTML</span>
+                    <span>CSS</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <span class="project-type">🌱 &nbsp; PROJECT</span>
+
+                <h3>Go Green</h3>
+
+                <p>
+                    A small website sharing ideas about keeping our planet clean.
+                </p>
+
+                <div class="tags">
+                    <span>HTML</span>
+                    <span>CSS</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <span class="project-type">💡 &nbsp; PROJECT</span>
+
+                <h3>My Budget Planner</h3>
+
+                <p>
+                    A simple layout to help plan expenses and savings.
+                </p>
+
+                <div class="tags">
+                    <span>HTML</span>
+                    <span>CSS</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section class="content-section" id="achievements">
+
+        <div class="section-heading">
+            <h2>Achievements 🏆</h2>
+            <p>Celebrating the progress I've made so far.</p>
+        </div>
+
+        <div class="timeline">
+
+            <div class="timeline-card">
+                <h3>Built My First Website</h3>
+
+                <p>
+                    Created my first webpage using HTML and basic CSS.
+                </p>
+            </div>
+
+            <div class="timeline-card">
+                <h3>Completed Coding Challenges</h3>
+
+                <p>
+                    Practiced logical thinking by solving beginner problems.
+                </p>
+            </div>
+
+            <div class="timeline-card">
+                <h3>Designed My Own Portfolio</h3>
+
+                <p>
+                    Learned to organize content and style a personal website.
+                </p>
+            </div>
+
+            <div class="timeline-card">
+                <h3>My Next Goal</h3>
+
+                <p>
+                    Build a useful website and continue learning new skills.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="content-section contact-section" id="contact">
+
+        <div class="section-heading">
+            <h2>Let's Connect! 📩</h2>
+
+            <p>
+                Have an idea or want to say hello?
+                Feel free to reach out.
+            </p>
+        </div>
+
+        <div class="contact-layout">
+
+            <div class="contact-copy">
+                <h3>Get in Touch</h3>
+
+                <p>📧 &nbsp; alex@example.com</p>
+                <p>🌐 &nbsp; My Portfolio</p>
+                <p>💬 &nbsp; Send me a message</p>
+
+                <p>
+                    I enjoy learning, building websites, and connecting with people.
+                </p>
+            </div>
+
+            <form>
+                <h3>Send a Message</h3>
+
+                <label for="name">Your Name</label>
+                <input
+                    id="name"
+                    type="text"
+                    placeholder="Enter your name"
+                >
+
+                <label for="email">Your Email</label>
+                <input
+                    id="email"
+                    type="email"
+                    placeholder="Enter your email"
+                >
+
+                <label for="message">Your Message</label>
+                <textarea
+                    id="message"
+                    rows="4"
+                    placeholder="Write your message..."
+                ></textarea>
+
+                <button class="button" type="button">Send Message</button>
+            </form>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <a class="logo" href="#home">Alex.dev</a>
+
+        <p>Made with 💚 by Alex</p>
+
+        <a href="#home">Back to top ↑</a>
+    </footer>
+
+</body>
+</html>
